@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsh Shah | Senior Leader | GenAI, Product & GTM Strategy</title>
+
+<!-- Fonts + Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ==============================
+   DARK THEME PORTFOLIO – VARIABLES
+================================ */
+:root {
+  --bg-body: #0c0f17;
+  --bg-section: #11151f;
+  --bg-card: #1b1f2a;
+  --accent-primary: #00e0ff;
+  --accent-secondary: #a000ff;
+  --text-main: #e2e8f0;
+  --text-muted: #7a8aa2;
+  --border: #222831;
+  --font-main: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --shadow-light: 0 4px 12px rgba(0,224,255,0.15);
+}
+
+/* GLOBAL RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-main);
+  background: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* CONTAINERS */
+.container { max-width: 1200px; margin: auto; padding: 0 2rem; }
+.section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+
+/* TYPOGRAPHY */
+h1, h2, h3 { font-weight: 800; }
+h1 { font-size: 3rem; margin-bottom: .8rem; background: linear-gradient(110deg,var(--accent-primary),var(--accent-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+h2 { font-size: 2.2rem; margin-bottom: 1.5rem; border-bottom: 3px solid var(--accent-primary); padding-bottom: .5rem; }
+h3 { font-size: 1.2rem; margin-bottom: .7rem; color: var(--accent-primary); }
+p, li { color: var(--text-main); font-size: .95rem; }
+a { color: var(--accent-primary); text-decoration: none; transition: .3s; }
+a:hover { color: var(--accent-secondary); }
+
+/* NAVBAR */
+nav {
+  position: sticky; top: 0; background: var(--bg-section);
+  padding: 1rem 0; z-index: 1000; border-bottom: 1px solid var(--border);
+}
+nav .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.8rem; font-weight: 800; }
+nav .nav-links a { margin-left: 1.6rem; font-weight: 600; color: var(--text-muted); }
+nav .nav-links a:hover { color: var(--accent-primary); }
+
+/* HERO */
+.hero { text-align: center; padding-top: 6rem; padding-bottom: 3rem; }
+.hero-meta i { margin-right: .5rem; color: var(--accent-secondary); }
+.hero-summary { margin-top: 1rem; color: var(--text-muted); font-size: 1.1rem; max-width: 900px; margin-left: auto; margin-right: auto; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.4rem; border-radius: 6px; font-weight: 700; transition: .3s; }
+.btn-primary { background: var(--accent-primary); color: var(--bg-body); }
+.btn-primary:hover { background: var(--accent-secondary); }
+.btn-outline { border: 2px solid var(--accent-primary); color: var(--accent-primary); }
+.btn-outline:hover { background: var(--accent-primary); color: var(--bg-body); }
+
+/* STATS GRID */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; margin-top: 2rem; }
+.stat-card { background: var(--bg-card); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border); box-shadow: var(--shadow-light); }
+.stat-value { font-size: 2.3rem; font-weight: 800; color: var(--accent-secondary); }
+.stat-label { color: var(--text-muted); margin-top: .3rem; }
+
+/* TIMELINE */
+.timeline-item { position: relative; border-left: 3px solid var(--border); padding-left: 1.8rem; margin-bottom: 2rem; }
+.timeline-item::after {
+  content: ''; position: absolute; left: -9px; top: 4px;
+  width: 12px; height: 12px; background: var(--accent-primary); border-radius: 50%;
+}
+.job-header { margin-bottom: .4rem; }
+.role { font-size: 1.2rem; font-weight: 700; color: var(--accent-secondary); }
+.company { color: var(--accent-primary); font-weight: 600; }
+.timeline-date { font-family: var(--font-mono); color: var(--text-muted); font-size: .85rem; }
+.job-location { color: var(--text-muted); font-size: .85rem; }
+
+/* BULLETS */
+.bullets li { margin-bottom: .6rem; padding-left: 1.3rem; position: relative; list-style: none; }
+.bullets li::before { content: '▹'; position: absolute; left: 0; color: var(--accent-primary); }
+
+/* PROJECT CARDS */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.4rem; }
+.project-card { background: var(--bg-card); padding: 1.4rem; border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-light); transition: .3s; }
+.project-card:hover { transform: translateY(-5px); border-color: var(--accent-secondary); }
+.project-title { font-weight: 700; color: var(--accent-secondary); }
+.project-tech { font-family: var(--font-mono); font-size: .8rem; color: var(--text-muted); margin-top: .4rem; }
+.project-desc { margin-top: .8rem; color: var(--text-main); }
+
+/* SKILLS & TAGS */
+.skills-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.8rem; }
+.skill-cat { background: var(--bg-card); padding: 1.4rem; border-radius: 8px; border: 1px solid var(--border); box-shadow: var(--shadow-light); }
+.skill-cat h3 { margin-bottom: .8rem; }
+.tag { display: inline-block; background: var(--accent-primary); color: var(--bg-body); padding: .4rem .8rem; border-radius: 4px; margin: .3rem .3rem 0 .3rem; font-size: .85rem; }
+
+/* CERTIFICATIONS FILTER */
+.cert-filter { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.cert-filter button { background: var(--bg-card); color: var(--text-main); padding: .6rem 1rem; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+.cert-filter button.active { background: var(--accent-primary); color: var(--bg-body); border-color: var(--accent-primary); }
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 1rem; }
+.cert-card { background: var(--bg-card); padding: 1rem; border: 1px solid var(--border); border-radius: 8px; text-align: center; box-shadow: var(--shadow-light); }
+.cert-card img { width: 36px; height: 36px; margin-bottom: .6rem; }
+.cert-name { font-size: .95rem; font-weight: 700; }
+.cert-issuer { font-size: .85rem; color: var(--text-muted); margin-top: .3rem; }
+.cert-date { font-size: .8rem; color: var(--text-muted); margin-top: .2rem; }
+
+/* EDUCATION + VOLUNTEER */
+.edu-item, .vol-item { margin-bottom: 1.8rem; }
+.edu-degree, .vol-role { font-weight: 700; font-size: 1.1rem; color: var(--accent-secondary); }
+.edu-school, .vol-org { font-size: 1rem; color: var(--accent-primary); }
+
+/* FOOTER */
+footer { text-align: center; padding: 2rem 0; color: var(--text-muted); font-size: .9rem; }
+footer a { margin: 0 .6rem; color: var(--accent-primary); font-size: 1.3rem; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="logo">HARSH <span style="color:var(--accent-secondary);">SHAH</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#experience">Experience</a>
+      <a href="#internships">Internships</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#education">Education</a>
+      <a href="#volunteering">Volunteering</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO / ABOUT -->
+<section id="about" class="container hero">
+  <h1>Senior Leader | GenAI, Product & GTM Strategy</h1>
+  <div class="hero-meta" style="margin-top:1rem; font-family:var(--font-mono); color:var(--accent-primary);">
+    <span><i class="fas fa-map-marker-alt"></i> New York, USA</span> |
+    <span><i class="fas fa-briefcase"></i> 7.5+ Years Experience</span> |
+    <span><i class="fas fa-rocket"></i> AI & Product Strategy</span>
+  </div>
+  <p class="hero-summary">
+    I am a Product & GenAI Strategy professional with 7.5+ years of cross‑functional experience across U.S. healthcare, AI‑driven product development, global marketing, data strategy, and media & entertainment. My career centers on transforming complex business problems into scalable digital solutions, high‑performing go‑to‑market engines, and insight‑led brand ecosystems. I have designed AI automation systems, built predictive analytics frameworks, led multi‑region GTM strategies, and strengthened brand narratives for partners and enterprise products.
+  </p>
+  <div style="margin-top:1.6rem;">
+    <a href="mailto:h.shah24@yahoo.com" class="btn btn-primary"><i class="fas fa-envelope"></i> Contact Me</a>
+    <a href="https://www.linkedin.com/in/mbaharshshah/" target="_blank" class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
+  </div>
+</section>
+
+<!-- CAREER HIGHLIGHTS -->
+<section id="highlights" class="section container">
+  <h2>Career Highlights & Metrics</h2>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value">35%</div><div class="stat-label">Operational Time Reduction via AI Workflow Automation</div></div>
+    <div class="stat-card"><div class="stat-value">31%</div><div class="stat-label">Engagement Uplift through AI Content & GTM</div></div>
+    <div class="stat-card"><div class="stat-value">29%</div><div class="stat-label">Analytics Accuracy Increase via Unified Metrics Stack</div></div>
+    <div class="stat-card"><div class="stat-value">30+</div><div class="stat-label">Clinics & Partner Ecosystems Managed</div></div>
+  </div>
+</section>
+
+<!-- PROFESSIONAL EXPERIENCE -->
+<section id="experience" class="section container">
+  <h2>Professional Experience</h2>
+
+  <!-- All Health -->
+  <div class="timeline-item">
+    <div class="job-header"><span class="role">Lead Product Manager – GenAI, GTM, Brand & Platform Strategy</span></div>
+    <span class="company">all.health · Full‑time</span><br>
+    <span class="job-location">New York City Metropolitan Area · On‑site</span> |
+    <span class="timeline-date">Sep 2024 – Present</span>
+    <ul class="bullets">
+      <li>Lead cross‑functional product, AI, and GTM initiatives for a fast‑scaling healthcare organization with 30+ clinics.</li>
+      <li>Designed & deployed LLM‑powered patient intake, eligibility triage, and form automation to improve operational efficiency by 35% and reduce bottlenecks.</li>
+      <li>Built enterprise GTM architecture for new clinic rollouts, service expansions, and post‑acquisition integrations.</li>
+      <li>Developed a unified digital analytics stack using GA4, Looker, BigQuery, HubSpot, Power BI, and Salesforce, enabling real‑time performance tracking across regions.</li>
+      <li>Drove brand modernization through consistent digital identity, AI‑enabled content systems and partner communications.</li>
+      <li>Partnered with engineering, clinical ops, and executive leadership to operationalize AI‑first workflows that optimize patient navigation and reduce administrative load.</li>
+    </ul>
+  </div>
+
+  <!-- American Bureau of Shipping -->
+  <div class="timeline-item">
+    <div class="job-header"><span class="role">Senior Consultant – GenAI‑Powered GTM & Data Strategy</span></div>
+    <span class="company">American Bureau of Shipping (ABS) · Contract</span><br>
+    <span class="job-location">Spring, TX · Hybrid</span> |
+    <span class="timeline-date">Aug 2023 – Sep 2024</span>
+    <ul class="bullets">
+      <li>Led global data strategy and AI‑driven GTM initiatives for one of the world’s largest maritime classification organizations.</li>
+      <li>Designed predictive audience behavior heatmaps using Looker + BigQuery, improving targeting accuracy across global markets.</li>
+      <li>Built AI‑based lead scoring & segmentation frameworks contributing to an 18% increase in MQL → SQL conversion.</li>
+      <li>Developed privacy‑aligned GA4 data pipelines using synthetic models to enhance compliance across regions.</li>
+      <li>Delivered insight‑driven GTM recommendations spanning APAC, Europe, and North America.</li>
+    </ul>
+  </div>
+
+  <!-- NYC Administration for Children's Services -->
+  <div class="timeline-item">
+    <div class="job-header"><span class="role">Analyst Consultant – Marketing, Data & Public Sector Strategy</span></div>
+    <span class="company">NYC Administration for Children’s Services · Contract</span><br>
+    <span class="job-location">New York City Metropolitan Area</span> |
+    <span class="timeline-date">May 2022 – Aug 2023</span>
+    <ul class="bullets">
+      <li>Built KPI dashboards enabling leadership to monitor borough‑wide performance and optimize outreach.</li>
+      <li>Boosted campaign performance using behavior segmentation and data‑driven messaging frameworks.</li>
+      <li>Unified reporting across FMS, PASSport & HHS using SQL models and Excel automation.</li>
+      <li>Managed cross‑agency communication operations using executive reporting protocols.</li>
+    </ul>
+  </div>
+
+  <!-- UTV Motion Pictures -->
+  <div class="timeline-item">
+    <div class="job-header"><span class="role">Senior Brand Marketing Manager</span></div>
+    <span class="company">UTV Motion Pictures · Full‑time</span><br>
+    <span class="job-location">Mumbai, India · On‑site</span> |
+    <span class="timeline-date">Jun 2020 – Aug 2021</span>
+    <ul class="bullets">
+      <li>Led 360° partner campaigns (Disney+ Hotstar, Tata Sky, Myntra) using performance analytics, CRO & predictive targeting.</li>
+      <li>Increased digital engagement by 22% through segmentation modeling and data insights.</li>
+      <li>Strengthened partner visibility using data‑backed storytelling and cross‑platform communication frameworks.</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- INTERNSHIP & FELLOWSHIP -->
+<section id="internships" class="section container">
+  <h2>Internship & Fellowships</h2>
+
+  <div class="timeline-item">
+    <div class="job-header"><span class="role">Graduate Research Fellow – Marketing Analytics & Predictive Modeling</span></div>
+    <span class="company">Stevens Institute of Technology · Part‑time</span><br>
+    <span class="job-location">Hoboken, NJ · On‑site</span> |
+    <span class="timeline-date">Sep 2021 – May 2022</span>
+    <ul class="bullets">
+      <li>Conducted predictive modeling research to improve marketing campaign evaluation accuracy by ~20% using machine learning and multivariate techniques.</li>
+      <li>Built Power BI & Tableau dashboards for trend forecasting, consumer segmentation, and performance monitoring.</li>
+      <li>Contributed to academic papers and conference presentations on data‑driven marketing strategy.</li>
+      <li>Collaborated with faculty on structuring experiments and analyzing multi‑source datasets.</li>
+    </ul>
+  </div>
+
+  <div class="timeline-item">
+    <div class="job-header"><span class="role">International Business Intern – Management Fellow</span></div>
+    <span class="company">Yakult (Malaysia) Sdn. Bhd. · Internship</span><br>
+    <span class="job-location">Shah Alam, Malaysia · On‑site</span> |
+    <span class="timeline-date">Oct 2019 – Dec 2019</span>
+    <ul class="bullets">
+      <li>Worked on cross‑border distribution analysis, pricing strategies, and market entry frameworks for Southeast Asian markets.</li>
+      <li>Collaborated with sales teams to analyze sales funnels and optimize partner activation approaches.</li>
+    </ul>
+  </div>
+
+  <div class="timeline-item">
+    <div class="job-header"><span class="role">Business Development Intern</span></div>
+    <span class="company">BYJU’S – The Learning App · Internship</span><br>
+    <span class="job-location">Bangalore, India · On‑site</span> |
+    <span class="timeline-date">Apr 2019 – Sep 2019</span>
+    <ul class="bullets">
+      <li>Analyzed lead funnels and contributed to improved sales tracking mechanisms.</li>
+      <li>Provided insights into partner engagement effectiveness and content positioning.</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section container">
+  <h2>Projects & Research</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-title">LLM Messaging Automation</div>
+      <div class="project-tech">All Health | GenAI, CRM</div>
+      <div class="project-desc">Architected AI workflows automating newsletters, briefs, and engagement sequences reducing operational time by 35% across clinics.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">Partner GTM Dashboard</div>
+      <div class="project-tech">ABS | Looker, Power BI</div>
+      <div class="project-desc">Developed global KPI dashboards enabling leaders to visualize performance across APAC, EU, and NA regions.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">NYC GA4 Segmentation</div>
+      <div class="project-tech">ACS | GA4, Analytics</div>
+      <div class="project-desc">Improved targeted messaging accuracy through GA4 behavior segmentations and differential audience insights.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">OTT Performance Optimization</div>
+      <div class="project-tech">UTV | Predictive Targeting</div>
+      <div class="project-desc">Achieved +22% digital engagement using segmentation modeling and CRO strategies in multi‑platform campaigns.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">Stroke Prediction Model</div>
+      <div class="project-tech">Healthcare AI</div>
+      <div class="project-desc">Developed a logistic regression model with 78% accuracy predicting stroke probability & provided insights using ROC curves & SMOTE technique.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">Sustainability Strategy</div>
+      <div class="project-tech">Strategy Research</div>
+      <div class="project-desc">Assessed sustainability performance of Adani Group vs peers and provided forward‑looking strategic recommendations.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">Foreign Trade Analysis</div>
+      <div class="project-tech">IIM Bangalore | Market Research</div>
+      <div class="project-desc">Analyzed global trade patterns and market entry strategies focused on export impact on foreign exchange reserves in India.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">Real Estate Analytics</div>
+      <div class="project-tech">Data Analysis</div>
+      <div class="project-desc">Built real estate rental trend models using Python, Tableau, and MS Excel to identify optimal investment locations.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">EdTech Consumer Behavior</div>
+      <div class="project-tech">Market Research</div>
+      <div class="project-desc">Studied consumer adoption patterns in online education and provided insights into brand positioning & growth levers.</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">E‑Pharma Market Modeling</div>
+      <div class="project-tech">Healthcare Tech</div>
+      <div class="project-desc">Developed e‑pharma growth strategy models analyzing competitive landscape and consumer preferences.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section container">
+  <h2>Skills & Tools</h2>
+  <div class="skills-wrapper">
+
+    <div class="skill-cat">
+      <h3>Partner & Content</h3>
+      <span class="tag">Partner Marketing</span><span class="tag">Partner Communications</span>
+      <span class="tag">B2B Social</span><span class="tag">Awards & Recognition</span>
+      <span class="tag">Content Strategy</span><span class="tag">Technical Storytelling</span>
+    </div>
+
+    <div class="skill-cat">
+      <h3>AI & Digital</h3>
+      <span class="tag">AI Content Generation</span><span class="tag">LLM Automation</span>
+      <span class="tag">Predictive Targeting</span><span class="tag">CRO</span><span class="tag">Growth Experiments</span>
+    </div>
+
+    <div class="skill-cat">
+      <h3>Cloud & Analytics</h3>
+      <span class="tag">GA4</span><span class="tag">Looker Studio</span><span class="tag">Power BI</span>
+      <span class="tag">Tableau</span><span class="tag">BigQuery</span><span class="tag">SQL</span>
+      <span class="tag">GTM Tracking</span>
+    </div>
+
+    <div class="skill-cat">
+      <h3>Product & GTM</h3>
+      <span class="tag">Go‑to‑Market Strategy</span><span class="tag">Product Marketing</span>
+      <span class="tag">Messaging Architecture</span><span class="tag">Audience Segmentation</span>
+    </div>
+
+    <div class="skill-cat">
+      <h3>Tools</h3>
+      <span class="tag">Salesforce</span><span class="tag">HubSpot</span><span class="tag">Google Workspace</span>
+      <span class="tag">Jira</span><span class="tag">Confluence</span><span class="tag">Excel (Advanced)</span>
+      <span class="tag">Python (Basic)</span><span class="tag">Tag Manager</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="section container">
+  <h2>Certifications</h2>
+
+  <!-- FILTER BUTTONS -->
+  <div class="cert-filter">
+    <button class="active" onclick="filterCerts('all')">All</button>
+    <button onclick="filterCerts('AI')">AI/Analytics</button>
+    <button onclick="filterCerts('Cloud')">Cloud</button>
+    <button onclick="filterCerts('Marketing')">Marketing</button>
+    <button onclick="filterCerts('Leadership')">Leadership</button>
+  </div>
+
+  <div class="cert-grid">
+
+    <!-- AI / Analytics -->
+    <div class="cert-card cert-AI">
+      <img src="https://img.icons8.com/color/48/000000/google-analytics.png"/><br>
+      <div class="cert-name">Google Analytics Individual Qualification</div>
+      <div class="cert-issuer">Google Skillshop</div>
+      <div class="cert-date">Issued Oct 2023 · Expired Oct 2024</div>
+    </div>
+
+    <div class="cert-card cert-AI">
+      <img src="https://img.icons8.com/color/48/000000/ibm-logo.png"/><br>
+      <div class="cert-name">Data Analysis & Visualization with Python</div>
+      <div class="cert-issuer">IBM</div>
+      <div class="cert-date">Issued Jun 2024</div>
+    </div>
+
+    <div class="cert-card cert-AI">
+      <img src="https://img.icons8.com/fluency/48/000000/tableau-software.png"/><br>
+      <div class="cert-name">Tableau</div>
+      <div class="cert-issuer">Tableau</div>
+      <div class="cert-date">Issued Jan 2024</div>
+    </div>
+
+    <div class="cert-card cert-AI">
+      <img src="https://img.icons8.com/color/48/000000/power-bi.png"/><br>
+      <div class="cert-name">Power BI</div>
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-date">Issued Jan 2024</div>
+    </div>
+
+    <!-- Cloud -->
+    <div class="cert-card cert-Cloud">
+      <img src="https://img.icons8.com/color/48/000000/google-cloud.png"/><br>
+      <div class="cert-name">Google Cloud Certified Professional Cloud Architect</div>
+      <div class="cert-issuer">Google Cloud</div>
+      <div class="cert-date">Issued Sep 2024</div>
+    </div>
+
+    <!-- Marketing -->
+    <div class="cert-card cert-Marketing">
+      <img src="https://img.icons8.com/color/48/000000/cornell-university.png"/><br>
+      <div class="cert-name">Digital Marketing Strategy</div>
+      <div class="cert-issuer">Cornell University</div>
+      <div class="cert-date">Issued Jan 2024</div>
+    </div>
+
+    <!-- Leadership -->
+    <div class="cert-card cert-Leadership">
+      <img src="https://img.icons8.com/color/48/000000/project-management.png"/><br>
+      <div class="cert-name">Project Management</div>
+      <div class="cert-issuer">Harvard Business Impact Education</div>
+      <div class="cert-date">Issued Nov 2022</div>
+    </div>
+
+    <!-- Add all remaining certificates similarly with categories -->
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section container">
+  <h2>Academic Experience</h2>
+
+  <div class="edu-item">
+    <div class="edu-degree">Master of Business Administration (MBA) Analytics</div>
+    <div class="edu-school">Stevens Institute of Technology, Hoboken, NJ</div>
+    <p class="timeline-date">2023 | GPA: 3.83/4.00</p>
+  </div>
+
+  <div class="edu-item">
+    <div class="edu-degree">Post‑Graduation Program (PGP) Marketing</div>
+    <div class="edu-school">Indian Institute of Management (IIM), Bangalore</div>
+    <p class="timeline-date">2020 | Grade: A</p>
+  </div>
+
+  <div class="edu-item">
+    <div class="edu-degree">PGDM in International Business & Marketing</div>
+    <div class="edu-school">GIBS Business School, Bangalore, India</div>
+    <p class="timeline-date">2020 | GPA: 8.33/10.00</p>
+  </div>
+
+  <div class="edu-item">
+    <div class="edu-degree">Bachelor of Business Administration (BBA)</div>
+    <div class="edu-school">Charusat University, Changa, India</div>
+    <p class="timeline-date">2018 | GPA: 8.95/10.00</p>
+  </div>
+
+</section>
+
+<!-- VOLUNTEERING -->
+<section id="volunteering" class="section container">
+  <h2>Volunteering & Leadership Roles</h2>
+
+  <div class="vol-item">
+    <div class="vol-role">Social Chair Head</div>
+    <div class="vol-org">Stevens BI&A Club</div>
+    <p class="timeline-date">Dec 2022 – May 2023</p>
+  </div>
+
+  <div class="vol-item">
+    <div class="vol-role">Volunteer</div>
+    <div class="vol-org">International Society for Krishna Consciousness (ISKCON)</div>
+    <p class="timeline-date">Jan 2019 – Jan 2020</p>
+  </div>
+
+  <div class="vol-item">
+    <div class="vol-role">Delegate Member</div>
+    <div class="vol-org">Model United Nations</div>
+    <p class="timeline-date">Nov 2019</p>
+  </div>
+
+  <div class="vol-item">
+    <div class="vol-role">Student Representative</div>
+    <div class="vol-org">International Model United Nations Association (IMUNA)</div>
+    <p class="timeline-date">Jan 2018 – Jan 2021</p>
+  </div>
+
+  <div class="vol-item">
+    <div class="vol-role">Student Ambassador</div>
+    <div class="vol-org">IIM Bangalore's Vista</div>
+    <p class="timeline-date">Aug 2019 – Sep 2019</p>
+  </div>
+
+  <!-- Add all other volunteer roles similarly -->
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="mailto:h.shah24@yahoo.com"><i class="fas fa-envelope"></i></a>
+  <a href="tel:+15512560660"><i class="fas fa-phone"></i></a>
+  <a href="https://www.linkedin.com/in/mbaharshshah/" target="_blank"><i class="fab fa-linkedin"></i></a>
+  <p>© 2026 Harsh Shah · All Rights Reserved</p>
+</footer>
+
+<script>
+// CERTIFICATES FILTER
+function filterCerts(category) {
+  const cards = document.querySelectorAll('.cert-card');
+  document.querySelectorAll('.cert-filter button').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+
+  cards.forEach(card => {
+    if(category === 'all') card.style.display = 'block';
+    else if(card.classList.contains('cert-' + category)) card.style.display = 'block';
+    else card.style.display = 'none';
+  });
+}
+</script>
+
+</body>
+</html>
